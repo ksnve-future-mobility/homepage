@@ -21,7 +21,12 @@ const heroSlides = [
   { src: "/images/slide-6.jpg", alt: "모빌리티 음환경 제어 및 표준화" },
   { src: "/images/slide-7.jpg", alt: "2026 추계 소음진동 학술대회" },
   { src: "/images/slide-8.jpg", alt: "2026 추계 소음진동 학술대회 단체사진" },
-];
+].map((slide) => ({
+  ...slide,
+  // 첫 화면 사진도 눌러서 크게 보고 받을 수 있게 한다. 파일명은 사진 설명을 따른다.
+  downloadSrc: slide.src,
+  downloadName: `${slide.alt}.${slide.src.split(".").pop()}`,
+}));
 
 export default async function Home() {
   const notices = await getNotices(5);
@@ -49,7 +54,7 @@ export default async function Home() {
         </nav>
 
         <div className="right-column">
-          <HomeHeroCarousel slides={heroSlides} />
+          <HomeHeroCarousel slides={heroSlides} zoomable />
 
           <section className="notice-panel" aria-labelledby="notice-title">
             <div className="notice-heading">

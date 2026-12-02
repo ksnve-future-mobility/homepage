@@ -7,13 +7,14 @@ type HeroSlide = {
   src: string;
   alt?: string;
   downloadSrc?: string;
+  downloadName?: string;
   showText?: boolean;
   textLines?: string[];
 };
 
 type HomeHeroCarouselProps = {
   slides: HeroSlide[];
-  // 행사 사진 갤러리처럼 눌러서 크게 보고 받을 수 있게 할 때 켠다. (첫 화면 슬라이드는 끈다.)
+  // 눌러서 크게 보고 받을 수 있게 할 때 켠다.
   zoomable?: boolean;
 };
 
@@ -132,6 +133,7 @@ export default function HomeHeroCarousel({ slides, zoomable = false }: HomeHeroC
             src: slide.src,
             alt: slide.alt || "",
             downloadSrc: slide.downloadSrc,
+            downloadName: slide.downloadName,
           }))}
           startIndex={currentIndex}
           onClose={() => setLightboxOpen(false)}

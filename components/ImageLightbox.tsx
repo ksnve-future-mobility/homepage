@@ -7,6 +7,8 @@ export type LightboxImage = {
   src: string;
   alt: string;
   downloadSrc?: string;
+  // 사이트에 직접 올린 파일처럼 서버가 파일명을 정해주지 않을 때 쓰는 저장 이름.
+  downloadName?: string;
 };
 
 type ImageLightboxProps = {
@@ -109,7 +111,7 @@ export default function ImageLightbox({ images, startIndex, onClose }: ImageLigh
             <a
               className="lightbox-download"
               href={image.downloadSrc}
-              download=""
+              download={image.downloadName || ""}
               target={sameOrigin ? undefined : "_blank"}
               rel={sameOrigin ? undefined : "noreferrer"}
             >
