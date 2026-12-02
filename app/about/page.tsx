@@ -1,7 +1,6 @@
 import SubHeader from "@/components/SubHeader";
-import SecureDownloadButton from "@/components/SecureDownloadButton";
 import { getMeetingMinutesList } from "./minutes-data";
-import { unlockMeetingMinute } from "./actions";
+import { toDriveViewUrl } from "@/lib/imageProxy";
 
 const introParagraphs = [
   "전동화, 자율주행, SDV, PBV, UAM 등 미래 모빌리티 기술이 빠르게 확산되면서, 소음·진동·음향 분야의 연구 범위도 전통적인 차량 중심 NVH를 넘어 다양한 모빌리티 환경으로 점차 확대되고 있습니다.",
@@ -83,7 +82,9 @@ export default function AboutPage() {
                   <li className="minutes-row" key={minute.id}>
                     <time className="minutes-date">{minute.date}</time>
                     <span className="minutes-title-text">{minute.title}</span>
-                    <SecureDownloadButton id={minute.id} unlock={unlockMeetingMinute} />
+                    <a className="file-download" href={toDriveViewUrl(minute.url)} target="_blank" rel="noreferrer">
+                      다운로드
+                    </a>
                   </li>
                 ))}
               </ul>
