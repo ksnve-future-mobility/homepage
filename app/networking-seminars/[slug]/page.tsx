@@ -3,7 +3,7 @@ import Link from "next/link";
 import HomeHeroCarousel from "@/components/HomeHeroCarousel";
 import SubHeader from "@/components/SubHeader";
 import { getSeminarDetail, getSeminars } from "@/lib/events";
-import { toProxiedImageSrc } from "@/lib/imageProxy";
+import { toImageDownloadSrc, toProxiedImageSrc } from "@/lib/imageProxy";
 
 type SeminarDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -90,9 +90,11 @@ export default async function SeminarDetailPage({ params }: SeminarDetailPagePro
               <div className="event-detail-media">
                 <section className="event-gallery-section" aria-label="행사 사진">
                   <HomeHeroCarousel
-                    slides={images.map((image) => ({
+                    zoomable
+                    slides={images.map((image, index) => ({
                       src: toProxiedImageSrc(image.imageUrl),
                       alt: image.alt || image.caption || `${seminar.title} 사진`,
+                      downloadSrc: toImageDownloadSrc(image.imageUrl, `${seminar.title.trim()}-${index + 1}`),
                     }))}
                   />
                 </section>

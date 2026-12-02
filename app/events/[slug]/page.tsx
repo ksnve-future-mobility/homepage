@@ -3,7 +3,8 @@ import Link from "next/link";
 import { getAcademicEventBadge, getAcademicEventDetail, getAcademicEvents } from "@/lib/events";
 import HomeHeroCarousel from "@/components/HomeHeroCarousel";
 import SubHeader from "@/components/SubHeader";
-import { toProxiedImageSrc } from "@/lib/imageProxy";
+import ZoomableImage from "@/components/ZoomableImage";
+import { toImageDownloadSrc, toProxiedImageSrc } from "@/lib/imageProxy";
 
 type EventDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -119,14 +120,21 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
             {event.imageUrl || images.length > 0 ? (
               <div className="event-detail-media">
                 {event.imageUrl ? (
-                  <img className="event-detail-image" src={toProxiedImageSrc(event.imageUrl)} alt={`${event.title} 관련 이미지`} />
+                  <ZoomableImage
+                    className="event-detail-image"
+                    src={toProxiedImageSrc(event.imageUrl)}
+                    alt={`${event.title} 관련 이미지`}
+                    downloadSrc={toImageDownloadSrc(event.imageUrl, `${event.year} ${event.title.trim()}`)}
+                  />
                 ) : null}
                 {images.length > 0 ? (
                   <section className="event-gallery-section" aria-label="행사 사진">
                     <HomeHeroCarousel
-                      slides={images.map((image) => ({
+                      zoomable
+                      slides={images.map((image, index) => ({
                         src: toProxiedImageSrc(image.imageUrl),
                         alt: image.caption || `${event.title} 사진`,
+                        downloadSrc: toImageDownloadSrc(image.imageUrl, `${event.year} ${event.title.trim()}-${index + 1}`),
                       }))}
                     />
                   </section>

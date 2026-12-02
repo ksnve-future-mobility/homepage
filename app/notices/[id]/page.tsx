@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SubHeader from "@/components/SubHeader";
 import SecureDownloadButton from "@/components/SecureDownloadButton";
-import { toProxiedImageSrc } from "@/lib/imageProxy";
+import ZoomableImage from "@/components/ZoomableImage";
+import { toImageDownloadSrc, toProxiedImageSrc } from "@/lib/imageProxy";
 import { unlockNoticeAttachment } from "../actions";
 
 type NoticeDetailPageProps = {
@@ -106,7 +107,12 @@ export default async function NoticeDetailPage({ params }: NoticeDetailPageProps
             <p key={paragraph}>{linkifyParagraph(paragraph, paragraph)}</p>
           ))}
           {notice.imageUrl ? (
-            <img className="notice-image" src={toProxiedImageSrc(notice.imageUrl)} alt={`${notice.title} 관련 이미지`} />
+            <ZoomableImage
+              className="notice-image"
+              src={toProxiedImageSrc(notice.imageUrl)}
+              alt={`${notice.title} 관련 이미지`}
+              downloadSrc={toImageDownloadSrc(notice.imageUrl, notice.title.trim())}
+            />
           ) : null}
         </div>
 

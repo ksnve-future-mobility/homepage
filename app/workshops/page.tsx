@@ -1,16 +1,17 @@
 import HomeHeroCarousel from "@/components/HomeHeroCarousel";
 import SubHeader from "@/components/SubHeader";
 import { getWorkshopActivitiesWithImages, WorkshopActivityWithImages } from "@/lib/events";
-import { toProxiedImageSrc } from "@/lib/imageProxy";
+import { toImageDownloadSrc, toProxiedImageSrc } from "@/lib/imageProxy";
 
 export const metadata = {
   title: "워크숍 및 친선교류/간담회 | 미래모빌리티 부문회",
 };
 
 function WorkshopActivityCard({ activity }: { activity: WorkshopActivityWithImages }) {
-  const slides = activity.images.map((image) => ({
+  const slides = activity.images.map((image, index) => ({
     src: toProxiedImageSrc(image.imageUrl),
     alt: image.alt || image.caption || `${activity.title} 사진`,
+    downloadSrc: toImageDownloadSrc(image.imageUrl, `${activity.title.trim()}-${index + 1}`),
   }));
 
   return (
@@ -29,7 +30,7 @@ function WorkshopActivityCard({ activity }: { activity: WorkshopActivityWithImag
       </div>
       <div className="workshop-card-visual">
         {slides.length > 0 ? (
-          <HomeHeroCarousel slides={slides} />
+          <HomeHeroCarousel slides={slides} zoomable />
         ) : (
           <div className="workshop-image-placeholder">
             <span>사진 준비 중입니다.</span>

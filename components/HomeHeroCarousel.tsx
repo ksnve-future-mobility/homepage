@@ -1,21 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ImageLightbox from "@/components/ImageLightbox";
 
 type HeroSlide = {
   src: string;
   alt?: string;
+  downloadSrc?: string;
   showText?: boolean;
   textLines?: string[];
 };
 
 type HomeHeroCarouselProps = {
   slides: HeroSlide[];
+  // 행사 사진 갤러리처럼 눌러서 크게 보고 받을 수 있게 할 때 켠다. (첫 화면 슬라이드는 끈다.)
+  zoomable?: boolean;
 };
 
-export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
+export default function HomeHeroCarousel({ slides, zoomable = false }: HomeHeroCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const totalSlides = slides.length;
   const currentSlide = slides[currentIndex];
   const canNavigate = totalSlides > 1;
@@ -37,7 +42,8 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
   };
 
   useEffect(() => {
-    if (paused || totalSlides < 2) {
+    // 확대 보기를 띄운 동안에는 뒤쪽 슬라이드가 넘어가지 않게 멈춘다.
+    if (paused || lightboxOpen || totalSlides < 2) {
       return;
     }
 
@@ -46,7 +52,7 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
     }, 5000);
 
     return () => window.clearInterval(timer);
-  }, [paused, totalSlides]);
+  }, [paused, lightboxOpen, totalSlides]);
 
   return (
     <section className="visual-panel image-panel hero-carousel" aria-labelledby="hero-title">
@@ -61,6 +67,14 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
           />
         ))}
       </div>
+      {zoomable ? (
+        <button
+          type="button"
+          className="hero-zoom"
+          onClick={() => setLightboxOpen(true)}
+          aria-label={`${currentSlide?.alt || "사진"} 크게 보기`}
+        />
+      ) : null}
       {currentSlide?.showText ? (
         <div className="hero-text">
           <h1 id="hero-title">
@@ -112,6 +126,17 @@ export default function HomeHeroCarousel({ slides }: HomeHeroCarouselProps) {
           ›
         </button>
       </div>
+      {lightboxOpen ? (
+        <ImageLightbox
+          images={slides.map((slide) => ({
+            src: slide.src,
+            alt: slide.alt || "",
+            downloadSrc: slide.downloadSrc,
+          }))}
+          startIndex={currentIndex}
+          onClose={() => setLightboxOpen(false)}
+        />
+      ) : null}
     </section>
   );
 }

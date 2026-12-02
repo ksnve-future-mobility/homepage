@@ -368,6 +368,169 @@ a {
   justify-content: flex-end;
 }
 
+/* 행사 사진 갤러리: 사진 위를 덮는 투명 버튼. 누르면 확대 보기가 열린다.
+   하단 넘김 버튼(z-index 3)보다 아래에 두어 그 버튼들은 그대로 눌린다. */
+.hero-zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.hero-zoom:focus-visible,
+.zoomable-image:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+/* 한 장짜리 사진을 감싸는 버튼. 원래 이미지 배치는 그대로 두고 눌리게만 한다. */
+.zoomable-image {
+  display: block;
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+/* 사진 확대 보기 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,14,20,.95);
+  backdrop-filter: blur(6px);
+  padding: 64px 72px 32px;
+}
+
+.lightbox-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  color: #fff;
+}
+
+.lightbox-count {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox-download {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 99px;
+  padding: 0 18px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.lightbox-download:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #0c1820;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.lightbox-close {
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+}
+
+.lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.lightbox-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: default;
+}
+
+/* 세로로 긴 이미지(리플렛 등)는 가로 폭에 맞추고 세로로 스크롤한다. */
+.lightbox-stage.is-tall {
+  align-items: flex-start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox-stage.is-tall img {
+  width: min(100%, 960px);
+  max-height: none;
+  height: auto;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  width: 56px;
+  height: 72px;
+  margin-top: -36px;
+  font-size: 46px;
+  opacity: .8;
+}
+
+.lightbox-nav:hover {
+  opacity: 1;
+}
+
+.lightbox-prev {
+  left: 8px;
+}
+
+.lightbox-next {
+  right: 8px;
+}
+
+@media (max-width:760px) {
+  .lightbox {
+    padding: 60px 0 24px;
+  }
+  .lightbox-nav {
+    width: 44px;
+    font-size: 38px;
+  }
+}
+
 .visual-grid {
   position: absolute;
   inset: 0;

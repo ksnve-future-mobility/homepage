@@ -57,3 +57,26 @@ export function toProxiedImageSrc(url: string): string {
 
   return url;
 }
+
+// 사진 다운로드용 주소. 화면에는 가로 1600px로 줄인 사진을 쓰지만, 받을 때는 원본 해상도를
+// 내려준다. (드라이브는 sz 값이 원본보다 크면 원본 크기를 그대로 준다.)
+// name에는 확장자를 붙이지 않는다. 실제 파일 형식에 맞는 확장자는 서버가 붙인다.
+export function toImageDownloadSrc(url: string, name: string): string {
+  if (!url) {
+    return url;
+  }
+
+  const download = `&download=${encodeURIComponent(name)}`;
+
+  if (url.includes("drive.google.com")) {
+    const fileId = extractDriveFileId(url);
+    const original = fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w8000` : url;
+    return `/api/image-proxy?url=${encodeURIComponent(original)}${download}`;
+  }
+
+  if (url.includes("googleusercontent.com")) {
+    return `/api/image-proxy?url=${encodeURIComponent(url)}${download}`;
+  }
+
+  return url;
+}
