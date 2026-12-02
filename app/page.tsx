@@ -19,6 +19,7 @@ const heroSlides = [
   { src: "/images/slide-4.jpeg", alt: "ICSV32"},
   { src: "/images/slide-5.jpg", alt: "Internoise2026"},
   { src: "/images/slide-6.jpg", alt: "모빌리티 음환경 제어 및 표준화" },
+  { src: "/images/slide-7.jpg", alt: "2026 추계 소음진동 학술대회" },
 ];
 
 export default async function Home() {
