@@ -1,3 +1,5 @@
+import { noticeAppendix } from "./noticeAppendix";
+
 export type Notice = {
   id: string;
   title: string;
@@ -194,8 +196,20 @@ async function fetchNotices(limit?: number): Promise<Notice[]> {
   }
 }
 
+// 코드에 적어 둔 추가분(lib/noticeAppendix.ts)이 있으면 시트 본문 끝에 붙인다.
+function withAppendix(notice: Notice): Notice {
+  const appendix = noticeAppendix[notice.title.trim()];
+  if (!appendix) {
+    return notice;
+  }
+
+  const content = (notice.content || "").trimEnd();
+  return { ...notice, content: content ? `${content}\n\n${appendix}` : appendix };
+}
+
 export async function getNotices(limit?: number): Promise<Notice[]> {
-  return fetchNotices(limit);
+  const notices = await fetchNotices(limit);
+  return notices.map(withAppendix);
 }
 
 export async function getNotice(id: string) {
