@@ -8,6 +8,6 @@
 // 본문에서 쓸 수 있는 표기: [링크 문구](https://주소), **굵게**, 줄바꿈
 export const noticeAppendix: Record<string, string> = {
   "INTER-NOISE 2027 Future Mobility Acoustics 세션 안내": `■ 초록 제출 및 참가 지원
-영문 초록(2,000자 이내)은 2027년 2월 28일까지 [Microsoft CMT](https://cmt3.research.microsoft.com/INTERNOISE2027/Submission/Index)에서 제출해 주십시오. 제출 시 S2.04.03 Future Mobility Acoustics를 선택해 주십시오. [공식 모집 안내](https://internoise2027.org/authors/call-for-papers/)
+영문 초록(2,000자 이내)은 2027년 2월 28일까지 [Microsoft CMT](https://cmt3.research.microsoft.com/INTERNOISE2027/Submission/Index)에서 제출바랍니다. 초록 제출 시 S2.04.03 Future Mobility Acoustics를 선택하시기 바랍니다. [공식 모집 안내](https://internoise2027.org/authors/call-for-papers/)
 자격을 갖춘 학생과 초기경력 연구자·엔지니어는 **€700의 I-INCE 지원금(등록비 포함)**을 신청할 수 있습니다. 초록 제출 후 발급받은 초록 번호로 2월 28일까지 별도 신청해 주십시오. [지원 자격 및 신청 방법](https://internoise2027.org/students-young-pros/yp-grant-program/)`,
 };
