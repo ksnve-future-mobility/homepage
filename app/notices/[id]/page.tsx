@@ -1,5 +1,6 @@
 import { getNotice, getNotices } from "@/lib/notices";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import SubHeader from "@/components/SubHeader";
 import ZoomableImage from "@/components/ZoomableImage";
@@ -9,25 +10,51 @@ type NoticeDetailPageProps = {
   params: Promise<{ id: string }>;
 };
 
-const urlPattern = /(https?:\/\/[^\s]+)/g;
+// 공지 본문에서 쓸 수 있는 표기:
+//   [링크 문구](https://주소)  → 문구에 링크를 건다
+//   **굵게**                    → 굵은 글씨
+//   https://주소               → 주소 자체를 링크로 (기존 방식)
+const inlinePattern = /\[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)|\*\*([^*\n]+)\*\*|(https?:\/\/[^\s]+)/g;
 
 function linkifyParagraph(text: string, keyPrefix: string) {
-  return text.split(urlPattern).map((segment, index) => {
-    if (!/^https?:\/\//.test(segment)) {
-      return segment || null;
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+
+  for (const match of text.matchAll(inlinePattern)) {
+    const [whole, linkText, linkHref, boldText, bareUrl] = match;
+    const index = match.index ?? 0;
+    const key = `${keyPrefix}-${index}`;
+
+    if (index > lastIndex) {
+      nodes.push(text.slice(lastIndex, index));
     }
 
-    const trailingMatch = segment.match(/[).,!?;:'"]+$/);
-    const trailing = trailingMatch ? trailingMatch[0] : "";
-    const href = trailing ? segment.slice(0, segment.length - trailing.length) : segment;
+    if (linkText && linkHref) {
+      nodes.push(
+        <a key={key} href={linkHref} target="_blank" rel="noreferrer">{linkText}</a>,
+      );
+    } else if (boldText) {
+      nodes.push(<strong key={key}>{boldText}</strong>);
+    } else if (bareUrl) {
+      // 문장 끝의 마침표·괄호 등은 주소에서 떼어낸다.
+      const trailing = bareUrl.match(/[).,!?;:'"]+$/)?.[0] ?? "";
+      const href = trailing ? bareUrl.slice(0, bareUrl.length - trailing.length) : bareUrl;
+      nodes.push(
+        <span key={key}>
+          <a href={href} target="_blank" rel="noreferrer">{href}</a>
+          {trailing}
+        </span>,
+      );
+    }
 
-    return (
-      <span key={`${keyPrefix}-${index}`}>
-        <a href={href} target="_blank" rel="noreferrer">{href}</a>
-        {trailing}
-      </span>
-    );
-  });
+    lastIndex = index + whole.length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
 }
 
 export async function generateMetadata({ params }: NoticeDetailPageProps) {
