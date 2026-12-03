@@ -352,12 +352,9 @@ export function getAcademicEventBadge(event: AcademicEvent) {
   return "Archive";
 }
 
+// 시트의 행 순서나 latest 표시와 상관없이 행사 날짜 기준 최신 순으로 보여 준다.
 function sortAcademicEvents(events: AcademicEvent[]) {
   return [...events].sort((a, b) => {
-    if (a.latest !== b.latest) {
-      return a.latest ? -1 : 1;
-    }
-
     const dateDifference = getEventDateTime(b) - getEventDateTime(a);
 
     if (dateDifference !== 0) {
